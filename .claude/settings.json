@@ -31,6 +31,16 @@
             "timeout": 30
           }
         ]
+      },
+      {
+        "matcher": "ExitPlanMode|Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "PY=python3; $PY -c '' 2>/dev/null || PY=python; $PY -X utf8 \"$CLAUDE_PROJECT_DIR/.claude/hooks/issue_flow.py\"",
+            "timeout": 90
+          }
+        ]
       }
     ],
     "Stop": [
@@ -62,6 +72,16 @@
             "type": "command",
             "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/block-env.mjs\"",
             "timeout": 30
+          }
+        ]
+      },
+      {
+        "matcher": "ExitPlanMode|Write|Edit|NotebookEdit|Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "PY=python3; $PY -c '' 2>/dev/null || PY=python; $PY -X utf8 \"$CLAUDE_PROJECT_DIR/.claude/hooks/issue_flow.py\"",
+            "timeout": 90
           }
         ]
       }
