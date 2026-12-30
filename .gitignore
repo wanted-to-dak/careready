@@ -5,3 +5,4 @@ not on git/
 .env*
 !.env.example
 CLAUDE.local.md
+__pycache__/
