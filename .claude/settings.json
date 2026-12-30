@@ -5,6 +5,11 @@
         "hooks": [
           {
             "type": "command",
+            "command": "PY=python3; $PY -c '' 2>/dev/null || PY=python; $PY -X utf8 \"$CLAUDE_PROJECT_DIR/.claude/hooks/block_secret.py\"",
+            "timeout": 10
+          },
+          {
+            "type": "command",
             "command": "PY=python3; $PY -c '' 2>/dev/null || PY=python; $PY -X utf8 \"$CLAUDE_PROJECT_DIR/.claude/hooks/record.py\"",
             "timeout": 10
           }
