@@ -22,11 +22,16 @@
 
 팀원마다 한 번만 한다. 이슈 훅은 GitHub CLI와 Python으로 동작한다.
 
-1. GitHub CLI와 Python 3을 설치한다. `gh --version`과 `python3 --version`으로 확인하고, `python3`이 없으면 `python`으로 확인한다
-2. `gh auth login`으로 로그인한다
-3. `gh auth refresh -s project`로 프로젝트 보드 권한을 추가한다
-4. `gh project item-list 1 --owner wanted-to-dak`이 오류 없이 끝나는지 확인한다. 이 명령은 읽기만 확인하므로, 나중에 상태를 옮길 때 권한 오류가 나면 보드 쓰기 권한을 팀에 요청한다
-5. `CLAUDE.local.example.md`를 `CLAUDE.local.md`로 복사하고 브랜치 접두어를 자기 값으로 바꾼다
+1. GitHub CLI(`gh`)를 설치한다. 터미널에서 이슈, PR, 프로젝트 보드를 다루는 프로그램이고 `git`과는 따로 설치한다
+   - Windows: `winget install --id GitHub.cli`
+   - Mac: `brew install gh`
+   - 위 명령을 쓸 수 없으면 https://cli.github.com 에서 설치 파일을 받는다
+   - 터미널을 새로 열고 `gh --version`으로 확인한다
+2. Python 3을 설치한다. `python3 --version`으로 확인하고, `python3`이 없으면 `python --version`으로 확인한다
+3. `gh auth login`을 실행하고 안내에 따라 브라우저에서 본인 GitHub 계정으로 로그인한다
+4. `gh auth refresh -s project`로 프로젝트 보드 권한을 추가한다
+5. `gh project item-list 1 --owner wanted-to-dak`이 오류 없이 끝나는지 확인한다. 이 명령은 읽기만 확인하므로, 나중에 상태를 옮길 때 권한 오류가 나면 보드 쓰기 권한을 팀에 요청한다
+6. `CLAUDE.local.example.md`를 `CLAUDE.local.md`로 복사하고 브랜치 접두어를 자기 값으로 바꾼다
 
 ## 이슈
 
