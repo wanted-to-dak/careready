@@ -5,7 +5,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/record.py\"",
+            "command": "PY=python3; $PY -c '' 2>/dev/null || PY=python; $PY -X utf8 \"$CLAUDE_PROJECT_DIR/.claude/hooks/record.py\"",
             "timeout": 10
           }
         ]
@@ -13,11 +13,11 @@
     ],
     "PostToolUse": [
       {
-        "matcher": "Write|Edit|Bash",
+        "matcher": "Write|Edit|Bash|PowerShell",
         "hooks": [
           {
             "type": "command",
-            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/record.py\"",
+            "command": "PY=python3; $PY -c '' 2>/dev/null || PY=python; $PY -X utf8 \"$CLAUDE_PROJECT_DIR/.claude/hooks/record.py\"",
             "timeout": 10
           }
         ]
@@ -38,7 +38,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/record.py\"",
+            "command": "PY=python3; $PY -c '' 2>/dev/null || PY=python; $PY -X utf8 \"$CLAUDE_PROJECT_DIR/.claude/hooks/record.py\"",
             "timeout": 10
           }
         ]
@@ -46,11 +46,11 @@
     ],
     "PreToolUse": [
       {
-        "matcher": "Bash",
+        "matcher": "Bash|PowerShell",
         "hooks": [
           {
             "type": "command",
-            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard.py\"",
+            "command": "PY=python3; $PY -c '' 2>/dev/null || PY=python; $PY -X utf8 \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard.py\"",
             "timeout": 10
           }
         ]
