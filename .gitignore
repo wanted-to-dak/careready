@@ -1,4 +1,4 @@
 not on git/
 .DS_Store
 .serena/
-.claude/
+.claude/settings.local.json
