@@ -3,6 +3,7 @@
 import datetime
 import json
 import pathlib
+import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
@@ -13,6 +14,21 @@ ASK_AUTHOR = (
     "한가영, 이영섭, 신선이 중 누구인지 묻고, 답한 이름만 "
     f"{AUTHOR} 파일에 저장하라."
 )
+
+
+# 비밀 값이 든 글은 가리지 않고 통째로 뺀다. 규칙이 놓친 조각이 남지 않게 하려는 것이다
+SECRET_PATTERNS = [
+    # SECRET, KEY, TOKEN, PASSWORD, PRIVATE가 들어간 이름에 8자 이상의 값
+    re.compile(r"""\b[\w-]*(secret|key|token|password|passwd|private)[\w-]*\s*[=:]\s*["']?[^\s"'`*]{8,}""", re.I | re.A),
+    re.compile(r"\b[0-9a-f]{32,}\b", re.I),  # 32자 이상 16진수
+    re.compile(r"\bsk-[A-Za-z0-9_-]{16,}"),  # sk- 로 시작하는 키
+    re.compile(r"\beyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\."),  # JWT
+]
+OMITTED = "비밀 값으로 보이는 내용이 있어 기록하지 않았어요"
+
+
+def safe(text):
+    return OMITTED if any(p.search(text) for p in SECRET_PATTERNS) else text
 
 
 PENDING = (
@@ -47,18 +63,18 @@ def entry(d, now):
     event = d.get("hook_event_name")
     stamp = f"{now:%H:%M} [{sid}]"
     if event == "UserPromptSubmit":
-        return f"\n## {stamp} 요청\n\n{(d.get('prompt') or '').strip()}\n\n"
+        return f"\n## {stamp} 요청\n\n{safe((d.get('prompt') or '').strip())}\n\n"
     if event == "PostToolUse":
         tool_input = d.get("tool_input") or {}
         if tool_input.get("file_path"):
             return f"- {stamp} 바뀐 파일: {tool_input['file_path']}\n"
         if tool_input.get("command"):
             command = " ".join(tool_input["command"].split())[:200]
-            return f"- {stamp} 실행: {command}\n"
+            return f"- {stamp} 실행: {safe(command)}\n"
     if event == "Stop":
         reply = d.get("last_assistant_message") or last_reply(d.get("transcript_path"))
         if reply.strip():
-            return f"\n### {stamp} 응답\n\n{reply.strip()[:1500]}\n"
+            return f"\n### {stamp} 응답\n\n{safe(reply.strip())[:1500]}\n"
     return ""
 
 
