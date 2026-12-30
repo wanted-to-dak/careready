@@ -18,10 +18,57 @@
 - 실제 증상, 약 정보, 처방전은 올리지 않고 가상 자료만 쓴다
 - `not on git/` 폴더와 `CLAUDE.local.md`는 각자 컴퓨터에만 둔다
 
+## 최초 설정
+
+팀원마다 한 번만 한다. 이슈 훅은 GitHub CLI와 Python으로 동작한다.
+
+1. GitHub CLI(`gh`)를 설치한다. 터미널에서 이슈, PR, 프로젝트 보드를 다루는 프로그램이고 `git`과는 따로 설치한다
+   - Windows: `winget install --id GitHub.cli`
+   - Mac: `brew install gh`
+   - 위 명령을 쓸 수 없으면 https://cli.github.com 에서 설치 파일을 받는다
+   - 터미널을 새로 열고 `gh --version`으로 확인한다
+2. Python 3을 설치한다. `python3 --version`으로 확인하고, `python3`이 없으면 `python --version`으로 확인한다
+3. `gh auth login`을 실행하고 안내에 따라 브라우저에서 본인 GitHub 계정으로 로그인한다
+4. `gh auth refresh -s project`로 프로젝트 보드 권한을 추가한다
+5. `gh project item-list 1 --owner wanted-to-dak`이 오류 없이 끝나는지 확인한다. 이 명령은 읽기만 확인하므로, 나중에 상태를 옮길 때 권한 오류가 나면 보드 쓰기 권한을 팀에 요청한다
+6. `CLAUDE.local.example.md`를 `CLAUDE.local.md`로 복사하고 브랜치 접두어를 자기 값으로 바꾼다
+
+## 이슈
+
+- Claude Code의 plan mode에서 계획을 승인하면 코드를 고치기 전에 부모 이슈 하나와 하위 이슈를 만든다. 양식과 자세한 순서는 `.claude/skills/plan-issues/SKILL.md`에 있다
+- 이슈는 공개된다. 비밀 값, 개인정보, 실제 건강정보를 쓰지 않는다
+- 기획서와 디자인 작업도 같은 흐름을 쓴다
+
+| 보드 상태 | 뜻 | 옮기는 방법 |
+|---|---|---|
+| Backlog | 아직 계획하지 않은 일 | 직접 만든 이슈가 자동으로 들어간다 |
+| Ready | 계획이 승인된 일 | `issue_flow.py create` |
+| In progress | 진행 중인 일 | `issue_flow.py start` |
+| In review | 병합이나 확인을 기다리는 일 | PR을 만들면 훅이 옮긴다. PR이 없으면 `issue_flow.py review` |
+| Done | 끝난 일 | 이슈가 닫히면 자동으로 옮겨진다 |
+
+- 하위 이슈는 한 사람이 한 번에 하나만 진행한다. 앞의 PR이 병합된 뒤 다음 하위 이슈를 시작한다
+- 하위 이슈마다 브랜치 하나와 PR 하나를 만든다
+- 완료 조건과 검증 방법을 모두 체크하고 작업 기록을 써야 PR을 만들 수 있다. 실제로 확인한 항목만 체크한다
+- 계획이 바뀌면 이슈의 작업 기록에 이유를 남긴다
+- 이슈 번호가 없는 브랜치에서 Claude가 코드를 고치려 하면 확인 창이 뜬다. 오타처럼 작은 수정이면 허용한다. `.md` 파일과 `docs/`, `prompts/`는 묻지 않는다
+- 이 훅은 Claude Code로 작업할 때만 동작한다. 직접 작업할 때는 아래 명령을 쓰고 PR을 만든 뒤 `review`를 실행한다. `python3`이 없으면 `python`을 쓴다
+
+```
+python3 .claude/hooks/issue_flow.py create --title "제목" --body-file 파일
+python3 .claude/hooks/issue_flow.py create --title "제목" --body-file 파일 --parent 부모번호
+python3 .claude/hooks/issue_flow.py start 번호 유형 기능명
+python3 .claude/hooks/issue_flow.py review 번호
+```
+
+- `start`는 최신 develop에서 브랜치까지 만든다. 저장소 파일이 바뀌지 않는 작업은 `start 번호`만 쓰고, 끝나면 `review 번호`를 실행한 뒤 담당자가 이슈를 닫는다
+
 ## 작업 브랜치
 
 - 작업은 항상 최신 develop에서 새 작업 브랜치를 만들어 진행한다
-- 브랜치 이름: `{접두어}/{유형}/{기능명}`. 예: `gayoung/feat/prescription-ocr`
+- 브랜치 이름: `{접두어}/{유형}/{이슈번호}-{기능명}`. 예: `gayoung/feat/12-prescription-ocr`
+  - 훅은 이 번호로 진행 중인 하위 이슈를 알아본다
+  - 이슈가 없는 작업(긴급 수정, 위임 로그)은 번호를 빼고 `{접두어}/{유형}/{기능명}`으로 쓴다
   - 유형은 커밋 접두어와 같다: feat, fix, chore, docs, refactor, test
   - 긴급 수정 브랜치만 유형을 hotfix로 쓰고, 그 커밋 접두어는 fix로 쓴다
   - 기능명은 영어 소문자와 하이픈으로 쓴다
@@ -57,6 +104,8 @@
 - 리뷰 승인 없이 팀원 누구나 머지할 수 있다. 리뷰가 필요하면 PR에서 요청한다
 - PR 설명에 변경 내용, 변경 이유, 확인 방법을 적는다. 양식은 `.github/pull_request_template.md`에 있다
 - 관련 이슈는 PR 설명에 `Closes #번호`로 연결한다. develop에 머지되면 이슈가 닫힌다
+  - 부모 이슈의 마지막 하위 이슈면 `Closes #부모번호`도 적는다
+  - 이슈가 없는 PR(배포, 긴급 수정, 위임 로그)은 관련 이슈에 `없음`이라고 적는다. 이슈 번호가 없는 브랜치는 훅이 검사하지 않는다
   - 이슈 번호를 모르면 `gh issue list --assignee @me`로 확인한다
   - `gh pr create --body`로 만들면 양식이 적용되지 않으니 위 항목을 직접 넣는다
 - 테이블 구조 변경은 migration, `db.md`, 그 테이블을 쓰는 코드를 같은 PR에 담는다
