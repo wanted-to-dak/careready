@@ -5,6 +5,7 @@
   issue_flow.py create --title 제목 --body-file 파일 [--parent 번호]
   issue_flow.py start 번호 [유형 기능명]
   issue_flow.py review 번호
+  issue_flow.py announce 부모번호 --body-file 파일
 """
 import argparse
 import json
@@ -20,6 +21,8 @@ TYPES = ("feat", "fix", "chore", "docs", "refactor", "test")
 PLAN_HEADINGS = ("목표", "접근 방식", "범위", "위험 요소", "하위 작업")
 PARENT_HEADINGS = ("목표", "접근 방식", "범위", "위험 요소")
 SUB_HEADINGS = ("할 일", "변경 예상 파일", "완료 조건", "검증 방법", "작업 기록")
+ANNOUNCE_HEADINGS = ("달라진 점", "적용 상태", "요청 사항")
+ANNOUNCE_WORKFLOW = "slack-announce.yml"
 LOG_PLACEHOLDER = "계획과 달라진 점과 그 이유 (작업 후 작성)"
 AFTER_APPROVAL = (
     "계획이 승인됐다. 코드를 수정하기 전에 plan-issues 스킬을 불러와 부모 이슈와 하위 이슈를 "
@@ -156,6 +159,43 @@ def review(args):
     set_status(item["url"], "In review")
 
 
+def announce_runs(number):
+    runs = json.loads(run("gh", "run", "list", "--workflow", ANNOUNCE_WORKFLOW, "--limit", "200",
+                          "--json", "databaseId,displayTitle,status,conclusion,url"))
+    return [r for r in runs if r["displayTitle"] == f"Slack 알림 #{number}"]
+
+
+def announce(args):
+    text = pathlib.Path(args.body_file).read_text(encoding="utf-8").strip()
+    lacking = [h for h in ANNOUNCE_HEADINGS if f"*{h}*" not in text]
+    if lacking:
+        raise RuntimeError("알림 본문에 빠진 항목: " + ", ".join(lacking))
+    item = json.loads(run("gh", "issue", "view", str(args.number), "--json", "stateReason,parent,subIssues"))
+    if item["parent"]:
+        raise RuntimeError(f"#{args.number}은 하위 이슈입니다. 부모 이슈가 끝났을 때 한 번만 보냅니다.")
+    if item["stateReason"] != "COMPLETED":
+        raise RuntimeError(f"#{args.number}이 아직 완료로 닫히지 않았습니다.")
+    still_open = [f"#{i['number']}" for i in item["subIssues"]["nodes"] if i["state"] != "CLOSED"]
+    if still_open:
+        raise RuntimeError("아직 열린 하위 이슈가 있습니다: " + ", ".join(still_open))
+    before = announce_runs(args.number)
+    for r in before:
+        if r["status"] != "completed" or r["conclusion"] == "success":
+            raise RuntimeError(f"이미 보냈거나 보내는 중입니다: {r['url']}")
+    run("gh", "workflow", "run", ANNOUNCE_WORKFLOW, "--ref", "develop",
+        "-f", f"issue={args.number}", "-f", f"text={text}")
+    known = {r["databaseId"] for r in before}
+    for _ in range(20):
+        time.sleep(3)
+        for r in announce_runs(args.number):
+            if r["databaseId"] not in known and r["status"] == "completed":
+                if r["conclusion"] != "success":
+                    raise RuntimeError(f"Slack 전송에 실패했습니다: {r['url']}")
+                print(f"Slack에 보냈습니다: {r['url']}")
+                return
+    raise RuntimeError("전송 결과를 확인하지 못했습니다. 다시 보내기 전에 GitHub Actions 화면과 Slack 채널을 확인하세요.")
+
+
 # 훅
 
 def decide(decision, reason):
@@ -169,6 +209,10 @@ def tell(text):
 def runs_pr(command, action):
     # 따옴표 안에 적힌 글이 아니라 명령 자리에 있는 것만 잡는다
     return re.search(rf"(?:^|[;&|(=\n])\s*(?:\w+=\S*\s+)*gh\s+pr\s+(?:{action})\b", command)
+
+
+def sends_slack(command):
+    return re.search(r"issue_flow\.py[\"']?\s+announce\b|\bgh\s+workflow\s+run\b", command)
 
 
 def before_pr(cwd):
@@ -213,6 +257,8 @@ def handle(d):
             return decide("ask", "진행 중인 하위 이슈 브랜치가 아닙니다. 이슈 없이 이 파일을 수정할까요?")
     else:
         command = given.get("command", "")
+        if pre and sends_slack(command):
+            return decide("ask", "Slack 채널에 알림을 보냅니다. 승인한 초안과 같은 내용인가요?")
         if pre and runs_pr(command, "create"):
             return before_pr(d["cwd"])
         if not pre and runs_pr(command, "create|edit"):
@@ -246,6 +292,10 @@ def cli():
     r = commands.add_parser("review")
     r.add_argument("number", type=int)
     r.set_defaults(func=review)
+    a = commands.add_parser("announce")
+    a.add_argument("number", type=int)
+    a.add_argument("--body-file", required=True)
+    a.set_defaults(func=announce)
     args = parser.parse_args()
     try:
         args.func(args)
