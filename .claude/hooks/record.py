@@ -17,13 +17,28 @@ ASK_AUTHOR = (
 
 
 # 비밀 값이 든 글은 가리지 않고 통째로 뺀다. 규칙이 놓친 조각이 남지 않게 하려는 것이다
-SECRET_PATTERNS = [
+# block_secret.py도 이 규칙을 쓴다. re.A는 한글에 바로 붙은 키도 찾기 위한 것이다
+# 긴 글에서 느려지면 훅이 시간 초과로 멈춰 키가 통과하므로, 반복 길이와 시작 위치를 제한한다
+NAMED_PATTERNS = [
     # SECRET, KEY, TOKEN, PASSWORD, PRIVATE가 들어간 이름에 8자 이상의 값
-    re.compile(r"""\b[\w-]*(secret|key|token|password|passwd|private)[\w-]*\s*[=:]\s*["']?[^\s"'`*]{8,}""", re.I | re.A),
-    re.compile(r"\b[0-9a-f]{32,}\b", re.I),  # 32자 이상 16진수
-    re.compile(r"\bsk-[A-Za-z0-9_-]{16,}"),  # sk- 로 시작하는 키
-    re.compile(r"\beyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\."),  # JWT
+    re.compile(r"""(?<![\w-])(?P<name>[\w-]*(?:secret|key|token|password|passwd|private)[\w-]*)["']?\s*[=:]\s*["']?(?P<value>[^\s"'`*]{8,})""", re.I | re.A),
+    re.compile(r"""(?P<name>비밀번호|비밀 ?키|시크릿 ?키|API ?키|암호|패스워드|토큰)(?:은|는|이|가)?\s{0,5}[=:]?\s{0,5}["']?(?P<value>(?=[!-~]*\d)[^\s"'`*가-힣]{8,})""", re.I),
 ]
+HEX = re.compile(r"\b[0-9a-f]{32,}\b", re.I | re.A)  # 32자 이상 16진수
+KNOWN_PATTERNS = [re.compile(p, re.A) for p in (
+    r"\bsk-[A-Za-z0-9_-]{16,}",  # OpenAI, Anthropic
+    r"\beyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]*",  # JWT
+    r"\b(?:gh[pousr]_|github_pat_)\w{30,}",
+    r"\b(?:AKIA|ASIA)[0-9A-Z]{16}\b",  # AWS
+    r"\bAIza[\w-]{30,}",  # Google
+    r"\b(?:xox[a-z]|xapp)-[A-Za-z0-9-]{10,}",  # Slack
+    r"\bhooks\.slack\.com/services/[\w/]{10,}",
+    r"\b[rs]k_(?:live|test)_[A-Za-z0-9]{10,}",  # Stripe
+    r"\bsb_secret_[\w-]{10,}",  # Supabase
+    r"\b[a-z][a-z0-9+.-]{0,20}://[^\s:/@]{0,100}:(?P<value>[^\s/]{1,200})@",  # 비밀번호가 든 접속 주소
+    r"-----BEGIN [A-Z ]*PRIVATE KEY-----[\s\S]*?(?:-----END [A-Z ]*PRIVATE KEY-----|\Z)",
+)]
+SECRET_PATTERNS = [*NAMED_PATTERNS, HEX, *KNOWN_PATTERNS]
 OMITTED = "비밀 값으로 보이는 내용이 있어 기록하지 않았어요"
 
 
