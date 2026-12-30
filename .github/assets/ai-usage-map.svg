@@ -1,0 +1,165 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 716" width="1000" height="716" role="img" aria-labelledby="title desc" font-family="'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', 'Noto Sans CJK KR', sans-serif">
+<title id="title">CareReady AI 사용 지도</title>
+<desc id="desc">요청, 계획, 구현, 커밋과 PR, 마무리 단계마다 훅, 스킬, 사람이 하는 일. 같은 내용이 README의 표에 있다.</desc>
+<rect width="1000" height="716" rx="10" fill="#fff"/>
+<text x="11" y="36" font-size="24" fill="#1f2a5a" font-weight="700" text-anchor="start">CareReady AI 사용 지도</text>
+<text x="989" y="35" font-size="14" fill="#475569" font-weight="400" text-anchor="end">훅: 자동 검사 / 스킬: AI가 따르는 작업 순서</text>
+
+<!-- 1. 요청 -->
+<rect x="11" y="54" width="178" height="586" rx="10" fill="#1f56c4" fill-opacity=".06" stroke="#1f56c4" stroke-width="2"/>
+<path d="M11 98V64a10 10 0 0 1 10-10H179a10 10 0 0 1 10 10V98z" fill="#1f56c4"/>
+<text x="100.0" y="83" font-size="18" fill="#fff" font-weight="700" text-anchor="middle">1. 요청</text>
+<g transform="translate(76.0 108)" fill="none" stroke="#1f56c4" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M6 8h36v24H22l-9 8v-8H6z"/><path d="M14 17h20M14 24h13"/></g>
+<rect x="19" y="168" width="162" height="214" rx="8" fill="#fff" stroke="#1f56c4" stroke-opacity=".45"/>
+<text x="29" y="190" font-size="14" fill="#1f56c4" font-weight="700" text-anchor="start">훅</text>
+<rect x="27" y="204" width="36" height="20" rx="4" fill="#c62828"/>
+<text x="45" y="219" font-size="13" fill="#fff" font-weight="700" text-anchor="middle">차단</text>
+<text x="70" y="219" font-size="14" fill="#1f2a5a" font-weight="400" text-anchor="start">비밀키가 든</text>
+<text x="70" y="237" font-size="14" fill="#1f2a5a" font-weight="400" text-anchor="start">입력</text>
+<rect x="27" y="248" width="36" height="20" rx="4" fill="#475569"/>
+<text x="45" y="263" font-size="13" fill="#fff" font-weight="700" text-anchor="middle">기록</text>
+<text x="70" y="263" font-size="14" fill="#1f2a5a" font-weight="400" text-anchor="start">요청 내용</text>
+<rect x="27" y="292" width="36" height="20" rx="4" fill="#1d4ed8"/>
+<text x="45" y="307" font-size="13" fill="#fff" font-weight="700" text-anchor="middle">안내</text>
+<text x="70" y="307" font-size="14" fill="#1f2a5a" font-weight="400" text-anchor="start">정리할</text>
+<text x="70" y="325" font-size="14" fill="#1f2a5a" font-weight="400" text-anchor="start">지난 기록</text>
+<rect x="19" y="392" width="162" height="120" rx="8" fill="#fff" stroke="#1f56c4" stroke-opacity=".45"/>
+<text x="29" y="414" font-size="14" fill="#1f56c4" font-weight="700" text-anchor="start">스킬</text>
+<text x="171" y="414" font-size="13" fill="#475569" font-weight="700" text-anchor="end">submit-docs</text>
+<text x="29" y="442" font-size="14" fill="#1f2a5a" font-weight="400" text-anchor="start">지난 기록을 묶어</text>
+<text x="29" y="464" font-size="14" fill="#1f2a5a" font-weight="400" text-anchor="start">위임 로그 초안으로</text>
+<text x="29" y="486" font-size="14" fill="#1f2a5a" font-weight="400" text-anchor="start">정리</text>
+<rect x="19" y="522" width="162" height="104" rx="8" fill="#1f56c4"/>
+<g fill="#fff"><circle cx="38" cy="538" r="5"/><path d="M29 554a9 9 0 0 1 18 0z"/></g>
+<text x="55" y="550" font-size="14" fill="#fff" font-weight="700" text-anchor="start">사람</text>
+<text x="29" y="580" font-size="14" fill="#fff" font-weight="400" text-anchor="start">할 일을 요청</text>
+<text x="29" y="602" font-size="14" fill="#fff" font-weight="400" text-anchor="start">초안을 올릴지 결정</text>
+<path d="M186 127h14v-8l15 13-15 13v-8h-14z" fill="#1f2a5a" stroke="#fff" stroke-width="1.5"/>
+<path d="M11 656H193L207 678L193 700H11z" fill="#dbe4f5" stroke="#1f2a5a" stroke-width="1.2"/>
+<text x="105.0" y="683" font-size="15" fill="#1f2a5a" font-weight="700" text-anchor="middle">안전하게 요청</text>
+
+<!-- 2. 계획 -->
+<rect x="211" y="54" width="178" height="586" rx="10" fill="#25803a" fill-opacity=".06" stroke="#25803a" stroke-width="2"/>
+<path d="M211 98V64a10 10 0 0 1 10-10H379a10 10 0 0 1 10 10V98z" fill="#25803a"/>
+<text x="300.0" y="83" font-size="18" fill="#fff" font-weight="700" text-anchor="middle">2. 계획</text>
+<g transform="translate(276.0 108)" fill="none" stroke="#25803a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><rect x="9" y="8" width="30" height="34" rx="3"/><path d="M18 5h12v7H18zM16 21l3 3 5-6M28 22h6M16 31l3 3 5-6M28 32h6"/></g>
+<rect x="219" y="168" width="162" height="214" rx="8" fill="#fff" stroke="#25803a" stroke-opacity=".45"/>
+<text x="229" y="190" font-size="14" fill="#25803a" font-weight="700" text-anchor="start">훅</text>
+<rect x="227" y="204" width="36" height="20" rx="4" fill="#c62828"/>
+<text x="245" y="219" font-size="13" fill="#fff" font-weight="700" text-anchor="middle">차단</text>
+<text x="270" y="219" font-size="14" fill="#1f2a5a" font-weight="400" text-anchor="start">필수 제목이</text>
+<text x="270" y="237" font-size="14" fill="#1f2a5a" font-weight="400" text-anchor="start">빠진 계획</text>
+<rect x="227" y="248" width="36" height="20" rx="4" fill="#1d4ed8"/>
+<text x="245" y="263" font-size="13" fill="#fff" font-weight="700" text-anchor="middle">안내</text>
+<text x="270" y="263" font-size="14" fill="#1f2a5a" font-weight="400" text-anchor="start">승인 뒤</text>
+<text x="270" y="281" font-size="14" fill="#1f2a5a" font-weight="400" text-anchor="start">이슈 만들기</text>
+<rect x="219" y="392" width="162" height="120" rx="8" fill="#fff" stroke="#25803a" stroke-opacity=".45"/>
+<text x="229" y="414" font-size="14" fill="#25803a" font-weight="700" text-anchor="start">스킬</text>
+<text x="371" y="414" font-size="13" fill="#475569" font-weight="700" text-anchor="end">plan-issues</text>
+<text x="229" y="442" font-size="14" fill="#1f2a5a" font-weight="400" text-anchor="start">계획을 부모 이슈와</text>
+<text x="229" y="464" font-size="14" fill="#1f2a5a" font-weight="400" text-anchor="start">하위 이슈로 나눠</text>
+<text x="229" y="486" font-size="14" fill="#1f2a5a" font-weight="400" text-anchor="start">등록</text>
+<rect x="219" y="522" width="162" height="104" rx="8" fill="#25803a"/>
+<g fill="#fff"><circle cx="238" cy="538" r="5"/><path d="M229 554a9 9 0 0 1 18 0z"/></g>
+<text x="255" y="550" font-size="14" fill="#fff" font-weight="700" text-anchor="start">사람</text>
+<text x="229" y="580" font-size="14" fill="#fff" font-weight="400" text-anchor="start">계획을 읽고 승인</text>
+<path d="M386 127h14v-8l15 13-15 13v-8h-14z" fill="#1f2a5a" stroke="#fff" stroke-width="1.5"/>
+<path d="M211 656H393L407 678L393 700H211L225 678z" fill="#dbe4f5" stroke="#1f2a5a" stroke-width="1.2"/>
+<text x="312.0" y="683" font-size="15" fill="#1f2a5a" font-weight="700" text-anchor="middle">정한 대로 시작</text>
+
+<!-- 3. 구현 -->
+<rect x="411" y="54" width="178" height="586" rx="10" fill="#5b3a9e" fill-opacity=".06" stroke="#5b3a9e" stroke-width="2"/>
+<path d="M411 98V64a10 10 0 0 1 10-10H579a10 10 0 0 1 10 10V98z" fill="#5b3a9e"/>
+<text x="500.0" y="83" font-size="18" fill="#fff" font-weight="700" text-anchor="middle">3. 구현</text>
+<g transform="translate(476.0 108)" fill="none" stroke="#5b3a9e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><rect x="4" y="8" width="40" height="32" rx="3"/><path d="M4 16h40M18 23l-6 5 6 5M30 23l6 5-6 5M26 21l-4 14"/></g>
+<rect x="419" y="168" width="162" height="214" rx="8" fill="#fff" stroke="#5b3a9e" stroke-opacity=".45"/>
+<text x="429" y="190" font-size="14" fill="#5b3a9e" font-weight="700" text-anchor="start">훅</text>
+<rect x="427" y="204" width="36" height="20" rx="4" fill="#b45309"/>
+<text x="445" y="219" font-size="13" fill="#fff" font-weight="700" text-anchor="middle">확인</text>
+<text x="470" y="219" font-size="14" fill="#1f2a5a" font-weight="400" text-anchor="start">이슈 없는</text>
+<text x="470" y="237" font-size="14" fill="#1f2a5a" font-weight="400" text-anchor="start">코드 수정</text>
+<rect x="427" y="248" width="36" height="20" rx="4" fill="#475569"/>
+<text x="445" y="263" font-size="13" fill="#fff" font-weight="700" text-anchor="middle">기록</text>
+<text x="470" y="263" font-size="14" fill="#1f2a5a" font-weight="400" text-anchor="start">실행한 명령,</text>
+<text x="470" y="281" font-size="14" fill="#1f2a5a" font-weight="400" text-anchor="start">바뀐 파일, 응답</text>
+<rect x="419" y="392" width="162" height="120" rx="8" fill="#fff" stroke="#5b3a9e" stroke-opacity=".45"/>
+<text x="429" y="414" font-size="14" fill="#5b3a9e" font-weight="700" text-anchor="start">스킬</text>
+<text x="571" y="414" font-size="13" fill="#475569" font-weight="700" text-anchor="end">plan-issues</text>
+<text x="429" y="442" font-size="14" fill="#1f2a5a" font-weight="400" text-anchor="start">하위 이슈를 하나씩</text>
+<text x="429" y="464" font-size="14" fill="#1f2a5a" font-weight="400" text-anchor="start">구현하고 검증한 뒤</text>
+<text x="429" y="486" font-size="14" fill="#1f2a5a" font-weight="400" text-anchor="start">작업 기록 작성</text>
+<rect x="419" y="522" width="162" height="104" rx="8" fill="#5b3a9e"/>
+<g fill="#fff"><circle cx="438" cy="538" r="5"/><path d="M429 554a9 9 0 0 1 18 0z"/></g>
+<text x="455" y="550" font-size="14" fill="#fff" font-weight="700" text-anchor="start">사람</text>
+<text x="429" y="580" font-size="14" fill="#fff" font-weight="400" text-anchor="start">화면과 결과를</text>
+<text x="429" y="602" font-size="14" fill="#fff" font-weight="400" text-anchor="start">직접 확인</text>
+<path d="M586 127h14v-8l15 13-15 13v-8h-14z" fill="#1f2a5a" stroke="#fff" stroke-width="1.5"/>
+<path d="M411 656H593L607 678L593 700H411L425 678z" fill="#dbe4f5" stroke="#1f2a5a" stroke-width="1.2"/>
+<text x="512.0" y="683" font-size="15" fill="#1f2a5a" font-weight="700" text-anchor="middle">작게 나눠 구현</text>
+
+<!-- 4. 커밋과 PR -->
+<rect x="611" y="54" width="178" height="586" rx="10" fill="#c2570c" fill-opacity=".06" stroke="#c2570c" stroke-width="2"/>
+<path d="M611 98V64a10 10 0 0 1 10-10H779a10 10 0 0 1 10 10V98z" fill="#c2570c"/>
+<text x="700.0" y="83" font-size="18" fill="#fff" font-weight="700" text-anchor="middle">4. 커밋과 PR</text>
+<g transform="translate(676.0 108)" fill="none" stroke="#c2570c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><circle cx="14" cy="10" r="5"/><circle cx="14" cy="38" r="5"/><circle cx="35" cy="14" r="5"/><path d="M14 15v18M35 19c0 9-21 5-21 14"/></g>
+<rect x="619" y="168" width="162" height="214" rx="8" fill="#fff" stroke="#c2570c" stroke-opacity=".45"/>
+<text x="629" y="190" font-size="14" fill="#c2570c" font-weight="700" text-anchor="start">훅</text>
+<rect x="627" y="204" width="36" height="20" rx="4" fill="#c62828"/>
+<text x="645" y="219" font-size="13" fill="#fff" font-weight="700" text-anchor="middle">차단</text>
+<text x="670" y="219" font-size="14" fill="#1f2a5a" font-weight="400" text-anchor="start">.env 올리기</text>
+<rect x="627" y="248" width="36" height="20" rx="4" fill="#b45309"/>
+<text x="645" y="263" font-size="13" fill="#fff" font-weight="700" text-anchor="middle">확인</text>
+<text x="670" y="263" font-size="14" fill="#1f2a5a" font-weight="400" text-anchor="start">위임 로그,</text>
+<text x="670" y="281" font-size="14" fill="#1f2a5a" font-weight="400" text-anchor="start">프롬프트 문서</text>
+<rect x="627" y="292" width="36" height="20" rx="4" fill="#c62828"/>
+<text x="645" y="307" font-size="13" fill="#fff" font-weight="700" text-anchor="middle">차단</text>
+<text x="670" y="307" font-size="14" fill="#1f2a5a" font-weight="400" text-anchor="start">덜 끝난</text>
+<text x="670" y="325" font-size="14" fill="#1f2a5a" font-weight="400" text-anchor="start">이슈의 PR</text>
+<rect x="627" y="336" width="36" height="20" rx="4" fill="#475569"/>
+<text x="645" y="351" font-size="13" fill="#fff" font-weight="700" text-anchor="middle">이동</text>
+<text x="670" y="351" font-size="14" fill="#1f2a5a" font-weight="400" text-anchor="start">보드 상태를</text>
+<text x="670" y="369" font-size="14" fill="#1f2a5a" font-weight="400" text-anchor="start">In review로</text>
+<rect x="619" y="392" width="162" height="120" rx="8" fill="#fff" stroke="#c2570c" stroke-opacity=".45"/>
+<text x="629" y="414" font-size="14" fill="#c2570c" font-weight="700" text-anchor="start">스킬</text>
+<text x="771" y="414" font-size="13" fill="#475569" font-weight="700" text-anchor="end">plan-issues</text>
+<text x="629" y="442" font-size="14" fill="#1f2a5a" font-weight="400" text-anchor="start">이슈와 연결된</text>
+<text x="629" y="464" font-size="14" fill="#1f2a5a" font-weight="400" text-anchor="start">PR을 만들고</text>
+<text x="629" y="486" font-size="14" fill="#1f2a5a" font-weight="400" text-anchor="start">병합을 요청</text>
+<rect x="619" y="522" width="162" height="104" rx="8" fill="#c2570c"/>
+<g fill="#fff"><circle cx="638" cy="538" r="5"/><path d="M629 554a9 9 0 0 1 18 0z"/></g>
+<text x="655" y="550" font-size="14" fill="#fff" font-weight="700" text-anchor="start">사람</text>
+<text x="629" y="580" font-size="14" fill="#fff" font-weight="400" text-anchor="start">변경 내용을 보고</text>
+<text x="629" y="602" font-size="14" fill="#fff" font-weight="400" text-anchor="start">병합</text>
+<path d="M786 127h14v-8l15 13-15 13v-8h-14z" fill="#1f2a5a" stroke="#fff" stroke-width="1.5"/>
+<path d="M611 656H793L807 678L793 700H611L625 678z" fill="#dbe4f5" stroke="#1f2a5a" stroke-width="1.2"/>
+<text x="712.0" y="683" font-size="15" fill="#1f2a5a" font-weight="700" text-anchor="middle">확인하고 병합</text>
+
+<!-- 5. 마무리 -->
+<rect x="811" y="54" width="178" height="586" rx="10" fill="#1b7285" fill-opacity=".06" stroke="#1b7285" stroke-width="2"/>
+<path d="M811 98V64a10 10 0 0 1 10-10H979a10 10 0 0 1 10 10V98z" fill="#1b7285"/>
+<text x="900.0" y="83" font-size="18" fill="#fff" font-weight="700" text-anchor="middle">5. 마무리</text>
+<g transform="translate(876.0 108)" fill="none" stroke="#1b7285" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M6 19v10h8l18 9V10L14 19zM14 29l3 11h6l-3-8M38 18c3 3 3 9 0 12"/></g>
+<rect x="819" y="168" width="162" height="214" rx="8" fill="#fff" stroke="#1b7285" stroke-opacity=".45"/>
+<text x="829" y="190" font-size="14" fill="#1b7285" font-weight="700" text-anchor="start">훅</text>
+<rect x="827" y="204" width="36" height="20" rx="4" fill="#475569"/>
+<text x="845" y="219" font-size="13" fill="#fff" font-weight="700" text-anchor="middle">정리</text>
+<text x="870" y="219" font-size="14" fill="#1f2a5a" font-weight="400" text-anchor="start">병합된</text>
+<text x="870" y="237" font-size="14" fill="#1f2a5a" font-weight="400" text-anchor="start">로컬 브랜치</text>
+<rect x="827" y="248" width="36" height="20" rx="4" fill="#b45309"/>
+<text x="845" y="263" font-size="13" fill="#fff" font-weight="700" text-anchor="middle">확인</text>
+<text x="870" y="263" font-size="14" fill="#1f2a5a" font-weight="400" text-anchor="start">Slack 알림</text>
+<text x="870" y="281" font-size="14" fill="#1f2a5a" font-weight="400" text-anchor="start">보내기 직전</text>
+<rect x="819" y="392" width="162" height="120" rx="8" fill="#fff" stroke="#1b7285" stroke-opacity=".45"/>
+<text x="829" y="414" font-size="14" fill="#1b7285" font-weight="700" text-anchor="start">스킬</text>
+<text x="971" y="414" font-size="13" fill="#475569" font-weight="700" text-anchor="end">plan-issues</text>
+<text x="829" y="442" font-size="14" fill="#1f2a5a" font-weight="400" text-anchor="start">부모 이슈가 끝나면</text>
+<text x="829" y="464" font-size="14" fill="#1f2a5a" font-weight="400" text-anchor="start">쉬운 말로 Slack</text>
+<text x="829" y="486" font-size="14" fill="#1f2a5a" font-weight="400" text-anchor="start">알림 초안 작성</text>
+<rect x="819" y="522" width="162" height="104" rx="8" fill="#1b7285"/>
+<g fill="#fff"><circle cx="838" cy="538" r="5"/><path d="M829 554a9 9 0 0 1 18 0z"/></g>
+<text x="855" y="550" font-size="14" fill="#fff" font-weight="700" text-anchor="start">사람</text>
+<text x="829" y="580" font-size="14" fill="#fff" font-weight="400" text-anchor="start">초안을 읽고</text>
+<text x="829" y="602" font-size="14" fill="#fff" font-weight="400" text-anchor="start">전송 승인</text>
+<path d="M811 656H975L989 678L975 700H811L825 678z" fill="#dbe4f5" stroke="#1f2a5a" stroke-width="1.2"/>
+<text x="903.0" y="683" font-size="15" fill="#1f2a5a" font-weight="700" text-anchor="middle">알리고 정리</text>
+</svg>
