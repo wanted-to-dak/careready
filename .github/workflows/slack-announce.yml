@@ -1,0 +1,27 @@
+# 끝난 부모 이슈의 알림을 Slack에 보낸다. 직접 실행하지 말고 issue_flow.py announce를 쓴다
+name: Slack 알림
+run-name: "Slack 알림 #${{ inputs.issue }}"
+
+on:
+  workflow_dispatch:
+    inputs:
+      issue:
+        description: 부모 이슈 번호
+        required: true
+      text:
+        description: 승인받은 본문
+        required: true
+
+permissions: {}
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # 본문은 셸에 끼워 넣지 않고 이벤트 파일에서 읽는다. 특수문자를 바꿔 <!channel> 같은 전체 호출을 막는다
+      - env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+        run: |
+          jq '{text: (.inputs.text | gsub("&"; "&amp;") | gsub("<"; "&lt;") | gsub(">"; "&gt;"))}' "$GITHUB_EVENT_PATH" |
+            curl --fail-with-body -sS --max-time 20 -H 'Content-Type: application/json; charset=utf-8' --data-binary @- "$SLACK_WEBHOOK_URL"
