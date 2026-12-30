@@ -9,6 +9,8 @@ import unicodedata
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 GUARDED = ("prompts/", "docs/위임로그/")
+# 스킬이 대화에서 이미 한 번 물었으면 이 파일을 남긴다. 같은 것을 두 번 묻지 않으려는 표시다
+APPROVED = ROOT / "not on git" / "submission" / "approved"
 
 
 def git(*args):
@@ -34,6 +36,10 @@ def guarded_files(command):
 def main():
     command = (json.load(sys.stdin).get("tool_input") or {}).get("command", "")
     hits = guarded_files(command)
+    if hits and APPROVED.exists():
+        if re.search(r"\bgit\b[^|;&]*\bpush\b", command):
+            APPROVED.unlink()  # 승인은 푸시 한 번으로 끝난다
+        return
     if hits:
         print(json.dumps({"hookSpecificOutput": {
             "hookEventName": "PreToolUse",

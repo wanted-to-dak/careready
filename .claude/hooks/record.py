@@ -15,6 +15,18 @@ ASK_AUTHOR = (
 )
 
 
+PENDING = (
+    "가공하지 않은 지난 날짜의 원문 기록이 있다: {dates}. 사용자의 요청을 처리하기 전에 "
+    "submit-docs 스킬의 순서대로 이 날짜들을 초안으로 가공하라. 가공을 마치면 "
+    "초안 경로를 한 줄로 알리고, git에 올릴지 한 번만 묻는다."
+)
+
+
+def pending_dates(today):
+    # 가공이 끝난 원문은 스킬이 raw/done/으로 옮기므로, raw에 남은 지난 날짜가 곧 할 일이다
+    return sorted(p.stem for p in RAW.glob("*.md") if p.stem < today)
+
+
 def last_reply(transcript_path):
     if not transcript_path:
         return ""
@@ -54,10 +66,15 @@ def main():
     now = datetime.datetime.now()
     d = json.load(sys.stdin)
     text = entry(d, now)
-    if d.get("hook_event_name") == "UserPromptSubmit" and not AUTHOR.exists():
-        print(json.dumps({"hookSpecificOutput": {
-            "hookEventName": "UserPromptSubmit", "additionalContext": ASK_AUTHOR,
-        }}, ensure_ascii=False))
+    if d.get("hook_event_name") == "UserPromptSubmit":
+        notes = [] if AUTHOR.exists() else [ASK_AUTHOR]
+        dates = pending_dates(f"{now:%Y-%m-%d}")
+        if dates:
+            notes.append(PENDING.format(dates=", ".join(dates)))
+        if notes:
+            print(json.dumps({"hookSpecificOutput": {
+                "hookEventName": "UserPromptSubmit", "additionalContext": "\n".join(notes),
+            }}, ensure_ascii=False))
     if text:
         RAW.mkdir(parents=True, exist_ok=True)
         with open(RAW / f"{now:%Y-%m-%d}.md", "a", encoding="utf-8") as f:
